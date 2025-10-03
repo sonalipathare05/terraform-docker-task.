@@ -1,0 +1,47 @@
+# Terraform Initialization
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> terraform init
+Initializing the backend...
+Initializing provider plugins...
+- Reusing previous version of kreuzwerker/docker from the dependency lock file
+- Using previously-installed kreuzwerker/docker v3.6.2
+Terraform has been successfully initialized!
+
+# Remove existing container (if any)
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> docker rm -f my-httpd
+my-httpd
+
+# Verify no running containers
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+# Terraform Apply (create container)
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> terraform apply
+Plan: 1 to add, 0 to change, 0 to destroy.
+Enter a value: yes
+docker_image.httpd_image: Creating...
+docker_image.httpd_image: Creation complete
+docker_container.httpd_container: Creating...
+docker_container.httpd_container: Creation complete
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+# Verify running container
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> docker ps
+CONTAINER ID   IMAGE          COMMAND              CREATED         STATUS         PORTS                  NAMES
+1161a706fa3a   httpd:latest   "httpd-foreground"   6 minutes ago   Up 6 minutes   0.0.0.0:8080->80/tcp   my-httpd
+
+# Terraform State
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> terraform state list
+docker_container.httpd_container
+docker_image.httpd_image
+
+# Terraform Destroy
+PS C:\Users\anilm\Documents\terraform-http\terraform-docker-task> terraform destroy
+Plan: 0 to add, 0 to change, 2 to destroy.
+Enter a value: yes
+docker_container.httpd_container: Destroying...
+docker_container.httpd_container: Destruction complete
+docker_image.httpd_image: Destroying...
+docker_image.httpd_image: Destruction complete
+
+Destroy complete! Resources: 2 destroyed.
